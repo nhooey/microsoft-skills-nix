@@ -8,11 +8,11 @@ It builds on `nhooey/agent-skills-nix` and is meant for inclusion in `nhooey/age
 - `scripts/check_skills.py` validates the built skills for the `skills-valid` check; `scripts/bump.sh` backs `nix run .#bump` and rewrites pins through `scripts/rewrite_pin.py`.
 - `scripts/tests/` holds `unittest` tests of those scripts' pure functions.
   `nix flake check` runs them (`scripts-tests`).
-- `skills-devshell/` is a separate sub-flake holding the skills the dev shell installs into `.agents/skills/`; it is never a root input.
+- `.agents/skills.yaml` declares the project's AI skills for `agent-skills-catalog-reconcile` (or `nix run github:nhooey/agent-skills-nix#reconcile`).
 
 ## Build and test
 
-`nix develop` enters the dev shell and installs its skills; `menu` lists its commands.
+`nix develop` enters the dev shell; `menu` lists its commands.
 
 - `check` runs `nix flake check`: it builds every skill, validates them (`skills-valid`), runs the scripts' unit tests (`scripts-tests`) and checks formatting (`treefmt`).
   It must pass before a change merges.

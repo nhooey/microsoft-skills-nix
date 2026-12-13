@@ -14,11 +14,8 @@
     };
     systems.url = "github:nix-systems/default";
 
-    # The skill builder library (zero skill inputs). Used both to BUILD this
-    # repo's own output skills (`lib.mkSkillFlake`) and, via
-    # `flakeModules.devshellSkills`, to wire the root dev shell to the runtime
-    # `skills-devshell/` sub-flake. That module bundles numtide/devshell, so
-    # this flake needs no `devshell` input of its own.
+    # The skill builder library (zero skill inputs), used to build this repo's
+    # own output skills (`lib.mkSkillFlake`).
     agent-skills-nix = {
       url = "github:nhooey/agent-skills-nix";
       inputs = {
@@ -28,8 +25,8 @@
         treefmt-nix.follows = "treefmt-nix";
       };
     };
-    treefmt-nix = {
-      url = "github:numtide/treefmt-nix";
+    devshell = {
+      url = "github:numtide/devshell";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     document-skills = {
@@ -39,6 +36,10 @@
         treefmt-nix.follows = "treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
       };
+    };
+    treefmt-nix = {
+      url = "github:numtide/treefmt-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
@@ -51,23 +52,9 @@
     flake-parts.lib.mkFlake { inherit inputs; } {
       systems = import systems;
       imports = [
-        # Bundles numtide/devshell + the whole dev-shell skills convention
-        # (motd, install-skills startup, the ci/dev/maintenance command trio,
-        # and the reap-skills/update-skills-devshell pair). Configured via the
-        # `agent-skills-nix.devshellSkills` options block below.
-        inputs.agent-skills-nix.flakeModules.devshellSkills
+        inputs.devshell.flakeModule
         inputs.treefmt-nix.flakeModule
       ];
-
-      # Passing `motd` replaces the module's generated banner with a short
-      # one that points at `menu`.
-      agent-skills-nix.devshellSkills = {
-        name = "nix-microsoft-skills";
-        motd = ''
-          {bold}{14}nix-microsoft-skills{reset}
-          Run {bold}menu{reset} to list available commands.
-        '';
-      };
 
       perSystem =
         {
@@ -238,13 +225,12 @@
             };
           };
 
-          # The devshellSkills module (imported above) supplies this devShell's
-          # name, motd, the install-skills startup, the ci/dev/maintenance
-          # command trio (check / fmt / update-flake), and the skills commands
-          # (reap-skills / update-skills-devshell). Only nix-microsoft-skills'
-          # own packages and its skills-dev tool are set here; both are list
-          # options, so they merge onto the module's rather than replacing them.
           devshells.default = {
+            name = "nix-microsoft-skills";
+            motd = ''
+              {bold}{14}nix-microsoft-skills{reset}
+              Run {bold}menu{reset} to list available commands.
+            '';
             packages = [
               pkgs.gh
               pkgs.jq
@@ -255,11 +241,34 @@
               pkgs.yq-go
             ];
             commands = [
+              # ci
+              {
+                category = "ci";
+                name = "check";
+                help = "Run nix flake check";
+                command = ''nix flake check "$@"'';
+              }
+
+              # dev
+              {
+                category = "dev";
+                name = "fmt";
+                help = "Format the tree with treefmt";
+                command = ''nix fmt "$@"'';
+              }
               {
                 category = "dev";
                 name = "skills-dev";
                 help = "build: build skill packages; test: run the scripts' unit tests; bump: compare pins with GitHub (--apply rewrites)";
                 package = skills-dev;
+              }
+
+              # maintenance
+              {
+                category = "maintenance";
+                name = "update-flake";
+                help = "Update flake.lock inputs";
+                command = ''nix flake update "$@"'';
               }
             ];
           };
