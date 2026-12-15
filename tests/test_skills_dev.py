@@ -4,7 +4,7 @@ from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 from skills_dev import main, package_attr, parser, plan  # noqa: E402
 
@@ -67,7 +67,7 @@ class PlanTest(unittest.TestCase):
                     "unittest",
                     "discover",
                     "--start-directory",
-                    "scripts/tests",
+                    "tests",
                 ),
             ),
         )

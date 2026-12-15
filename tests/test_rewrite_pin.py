@@ -6,7 +6,7 @@ from contextlib import redirect_stderr
 from io import StringIO
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 from rewrite_pin import RewriteFailed, main, rewrite_pin  # noqa: E402
 
@@ -44,7 +44,7 @@ PINS = f"""{{
 }}
 """
 
-PINS_FILE = Path(__file__).resolve().parents[2] / "pins.nix"
+PINS_FILE = Path(__file__).resolve().parents[1] / "pins.nix"
 
 
 def block(src, key):

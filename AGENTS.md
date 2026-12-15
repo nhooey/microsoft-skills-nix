@@ -6,7 +6,7 @@ It builds on `nhooey/agent-skills-nix` and is meant for inclusion in `nhooey/age
 - `pins.nix` holds every upstream pin, in one attrset.
 - `scripts/skills_dev.py` is `skills-dev`, the dev shell's tool for this repository's own commands.
 - `scripts/check_skills.py` validates the built skills for the `skills-valid` check; `scripts/bump.sh` backs `nix run .#bump` and rewrites pins through `scripts/rewrite_pin.py`.
-- `scripts/tests/` holds `unittest` tests of those scripts' pure functions.
+- `tests/` holds `unittest` tests of those scripts' pure functions.
   `nix flake check` runs them (`scripts-tests`).
 - `.agents/skills.yaml` declares the project's AI skills for `agent-skills-catalog-reconcile` (or `nix run github:nhooey/agent-skills-nix#reconcile`).
 
