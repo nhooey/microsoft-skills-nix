@@ -9,7 +9,7 @@ Usage:
 
 Commands:
   build   Build the named skills' packages, or every skill when none is named.
-  test    Run the scripts' unit tests in scripts/tests.
+  test    Run the scripts' unit tests in tests.
   bump    Compare the pinned upstream revisions with GitHub HEAD; with
           --apply, rewrite them, one commit per upstream repo.
 
@@ -43,7 +43,7 @@ def build_plan(skills):
 
 def test_plan(verbose):
     return (
-        ("python3", "-m", "unittest", "discover", "--start-directory", "scripts/tests")
+        ("python3", "-m", "unittest", "discover", "--start-directory", "tests")
         + (("--verbose",) if verbose else ()),
     )
 
@@ -92,7 +92,7 @@ def parser():
     test = commands.add_parser(
         "test",
         help="run the scripts' unit tests",
-        description="Run the unit tests in scripts/tests with unittest.",
+        description="Run the unit tests in tests with unittest.",
         epilog="Example: skills-dev test --verbose",
     )
     test.add_argument(
