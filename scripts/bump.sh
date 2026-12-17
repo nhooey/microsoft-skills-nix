@@ -27,14 +27,14 @@ esac
 # user's cwd. Confirm via `git rev-parse` so we fail clearly if the user
 # invoked us from outside a clone.
 if ! repo_root=$(git rev-parse --show-toplevel 2>/dev/null); then
-	echo "bump must be run from inside a clone of nix-microsoft-skills" >&2
+	echo "bump must be run from inside a clone of microsoft-skills-nix" >&2
 	exit 1
 fi
 pins_file=$repo_root/pins.nix
 
 if [[ ! -f $pins_file ]]; then
 	echo "pins file not found: $pins_file" >&2
-	echo 'run `skills-dev bump` from a clone of nix-microsoft-skills' >&2
+	echo 'run `skills-dev bump` from a clone of microsoft-skills-nix' >&2
 	exit 1
 fi
 

@@ -1,5 +1,5 @@
 {
-  description = "nix-microsoft-skills: Claude Code skills for the Microsoft / .NET stack, packaged as a Nix flake";
+  description = "microsoft-skills-nix: Claude Code skills for the Microsoft / .NET stack, packaged as a Nix flake";
 
   inputs = {
     # Rolling unstable: skills are content, not built artifacts, so we want

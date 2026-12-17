@@ -1,5 +1,5 @@
 {
-  description = "Development-only flake inputs for nix-microsoft-skills";
+  description = "Development-only flake inputs for microsoft-skills-nix";
 
   inputs = {
     # Named with a `dev-` prefix so `flake-parts` `partitions` (`inputs //

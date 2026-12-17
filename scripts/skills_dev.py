@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-skills-dev: nix-microsoft-skills' own commands, as one tool.
+skills-dev: microsoft-skills-nix's own commands, as one tool.
 
 Usage:
   skills-dev [--dry-run] build [SKILL ...]
@@ -66,7 +66,7 @@ def plan(args):
 def parser():
     top = argparse.ArgumentParser(
         prog="skills-dev",
-        description="nix-microsoft-skills' own commands: build, test and bump.",
+        description="microsoft-skills-nix's own commands: build, test and bump.",
         epilog="Example: skills-dev --dry-run bump --apply",
     )
     top.add_argument(
@@ -147,7 +147,7 @@ def main(argv=None):
         return 0
     root = repo_root()
     if root is None:
-        print("skills-dev must run inside a clone of nix-microsoft-skills", file=sys.stderr)
+        print("skills-dev must run inside a clone of microsoft-skills-nix", file=sys.stderr)
         return 1
     return run_all(commands, root)
 

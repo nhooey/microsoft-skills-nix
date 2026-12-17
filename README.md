@@ -1,4 +1,4 @@
-# nix-microsoft-skills
+# microsoft-skills-nix
 
 Ten community [Claude Code agent skills][skills] targeting the Microsoft / .NET stack, packaged as a Nix flake.
 Built on [`nhooey/agent-skills-nix`][agent-skills-nix]; intended for inclusion in [`nhooey/agent-skills-nixpkgs`][agent-skills-nixpkgs].
@@ -33,7 +33,7 @@ All pins live in [`pins.nix`](pins.nix) — one attrset, one source of truth.
 ```nix
 # downstream flake.nix
 {
-  inputs.nix-microsoft-skills.url = "github:nhooey/nix-microsoft-skills";
+  inputs.microsoft-skills-nix.url = "github:nhooey/microsoft-skills-nix";
   # ...
 }
 ```

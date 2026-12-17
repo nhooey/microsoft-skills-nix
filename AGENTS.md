@@ -1,4 +1,4 @@
-# Agent instructions for nix-microsoft-skills
+# Agent instructions for microsoft-skills-nix
 
 A Nix flake packaging ten community Claude Code skills for the Microsoft / .NET stack: `agent-skill-nhooey-microsoft-<skill>` per skill, plus `agent-skills-nhooey-microsoft-all` (the default).
 It builds on `nhooey/agent-skills-nix` and is meant for inclusion in `nhooey/agent-skills-nixpkgs`; installing the skills is the consumer's job, not this repository's.
