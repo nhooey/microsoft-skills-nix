@@ -105,9 +105,9 @@
       };
 
       devshells.default = {
-        name = "nix-microsoft-skills";
+        name = "microsoft-skills-nix";
         motd = ''
-          {bold}{14}nix-microsoft-skills{reset}
+          {bold}{14}microsoft-skills-nix{reset}
           Run {bold}menu{reset} to list available commands.
         '';
         packages = [
