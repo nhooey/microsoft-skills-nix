@@ -53,7 +53,7 @@ devShells.${system}.default
 apps.${system}.bump
 ```
 
-Each skill derivation contains `share/claude-skills/<name>/SKILL.md` (plus optional `references/` and `scripts/`).
+Each skill derivation contains `share/agent-skills/<name>/SKILL.md` (plus optional `references/` and `scripts/`).
 Install behavior — symlinks into `~/.claude/skills/`, activation hooks, `home-manager` modules — is **not** included here.
 That is `agent-skills-nixpkgs`'s job.
 
