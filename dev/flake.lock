@@ -2,9 +2,6 @@
   "nodes": {
     "agent-skills-nix": {
       "inputs": {
-        "devshell": [
-          "devshell"
-        ],
         "flake-parts": [
           "dev-flake-parts"
         ],
@@ -16,11 +13,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797276223,
-        "narHash": "sha256-gpllC4Qui1EkG72rQXhWxuCXoXSYpnJKZ6p5FEdRxpU=",
+        "lastModified": 1797675561,
+        "narHash": "sha256-EH+IejWrugfSS2nj9TVboIAKHtnqlWhMp9UpNz/6OBQ=",
         "owner": "nhooey",
         "repo": "agent-skills-nix",
-        "rev": "37d5c03011c744dd324e619656bda65a39419514",
+        "rev": "17e99cb21c7e50468bf11c2bfb02fd56fcbf5bd0",
         "type": "github"
       },
       "original": {
@@ -103,9 +100,6 @@
     "document-skills": {
       "inputs": {
         "agent-skills-nix": "agent-skills-nix",
-        "devshell": [
-          "devshell"
-        ],
         "flake-parts": [
           "dev-flake-parts"
         ],
@@ -115,17 +109,14 @@
         "systems": [
           "dev-systems"
         ],
-        "treefmt-nix": [
-          "treefmt-nix"
-        ],
         "unicode-cldr": "unicode-cldr"
       },
       "locked": {
-        "lastModified": 1797350982,
-        "narHash": "sha256-cvwT/AYnO/axrEI8f8Q6QjvDGGimuOq9lyJ5Ek7A9pg=",
+        "lastModified": 1797676909,
+        "narHash": "sha256-RBmn5Q/0f+XXbxsTnqmR8FHQDf6gsef3e8GQimpU49g=",
         "owner": "nhooey",
         "repo": "document-skills",
-        "rev": "e90be81ab5b3f0fd30c6a98f32ac3950bab29cb4",
+        "rev": "952257efd6f6cda5177b3b57e236a8dfe0fa175f",
         "type": "github"
       },
       "original": {
