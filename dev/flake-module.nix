@@ -42,7 +42,7 @@
           }
           ''
             python3 ${../scripts/check_skills.py} \
-              "$all/share/claude-skills" \
+              "$all/share/agent-skills" \
               "$expectedCount" \
               <(printf '%s\n' "$expected" | sort)
             touch $out

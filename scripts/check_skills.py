@@ -5,7 +5,7 @@ checks.skills-valid: assert the `all` aggregate is well-formed.
 Usage:
   check_skills.py SHARE_DIR EXPECTED_COUNT EXPECTED_LIST
 
-  SHARE_DIR       share/claude-skills directory inside the symlinkJoin output
+  SHARE_DIR       share/agent-skills directory inside the symlinkJoin output
   EXPECTED_COUNT  expected skill count
   EXPECTED_LIST   file with one expected skill name per line
 
